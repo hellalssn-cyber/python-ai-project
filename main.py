@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from tavily import TavilyClient
 from groq import Groq
 
+
 # ==========================================
 # 1. CONFIGURATION
 # ==========================================
@@ -62,8 +63,13 @@ def prepare_content(results):
 
         title = result.get("title", "Unknown")
         url = result.get("url", "")
-        content = result.get("raw_content") or result.get("content", "")
 
+        content = (
+            result.get("raw_content")
+            or result.get("content", "")
+        )
+
+        content = str(content)
         content = content[:MAX_CONTENT_PER_SITE]
 
         remaining = MAX_TOTAL_CONTENT - total_content
